@@ -1,0 +1,32 @@
+<div class="create-container">
+  <h2>Create New Job Post</h2>
+
+  <form [formGroup]="jobForm" (ngSubmit)="submitForm()">
+    <label for="postId">Post ID:</label>
+    <input type="number" id="postId" formControlName="postId" />
+
+    <label for="postProfile">Job Profile:</label>
+    <input type="text" id="postProfile" formControlName="postProfile" />
+
+    <label for="reqExperience">Experience (years):</label>
+    <input type="number" id="reqExperience" formControlName="reqExperience" />
+
+    <label for="postDesc">Job Description:</label>
+    <textarea id="postDesc" rows="4" formControlName="postDesc"></textarea>
+
+    <label>Required Skills:</label>
+    <div class="skills-list">
+      <div *ngFor="let skill of skills">
+        <input
+          type="checkbox"
+          [value]="skill"
+          (change)="onSkillChange($event, skill)"
+          [id]="skill"
+        />
+        <label [for]="skill">{{ skill }}</label>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="!jobForm.valid">Submit</button>
+  </form>
+</div>

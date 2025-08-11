@@ -1,0 +1,19 @@
+<div class="search-container">
+  <input
+    type="text"
+    placeholder="Search by keyword..."
+    [(ngModel)]="searchKeyword"
+    (input)="onSearch()"
+  />
+</div>
+
+<div class="job-list">
+  <div class="job-card" *ngFor="let job of jobs">
+    <h3>{{ job.postProfile }}</h3>
+    <p>{{ job.postDesc }}</p>
+    <p><strong>Experience:</strong> {{ job.reqExperience }} years</p>
+    <p><strong>Skills:</strong> {{ job.postTechStack.join(', ') }}</p>
+    <button (click)="onEdit(job.postId.toString())">Edit</button>
+    <button (click)="onDelete(job.postId.toString())">Delete</button>
+  </div>
+</div>
